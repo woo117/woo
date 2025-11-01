@@ -1,0 +1,1343 @@
+/* 기본 스타일 리셋 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 헤더 스타일 */
+header {
+    text-align: center;
+    padding: 20px 15px;
+    color: white;
+    flex-shrink: 0;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+header p {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* 모바일 네비게이션 */
+.mobile-nav {
+    display: flex;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    margin: 0 15px 20px;
+    border-radius: 12px;
+    padding: 4px;
+    flex-shrink: 0;
+}
+
+.nav-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-btn.active {
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.nav-btn:active {
+    transform: scale(0.98);
+}
+
+/* 메인 컨텐츠 */
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 0 15px 20px;
+    overflow: hidden;
+}
+
+.mobile-section {
+    display: none;
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.mobile-section.active {
+    display: block;
+}
+
+/* 이벤트 등록 폼 */
+.event-form {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.event-form h2 {
+    color: #4a5568;
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+    border-bottom: 2px solid #667eea;
+    padding-bottom: 8px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #4a5568;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background: #f8fafc;
+    min-height: 48px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    background: white;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.submit-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-height: 50px;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.submit-btn:active {
+    transform: scale(0.98);
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+/* 이벤트 목록 */
+.event-list {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #667eea;
+}
+
+.list-header h2 {
+    color: #4a5568;
+    font-size: 1.3rem;
+    margin: 0;
+}
+
+.event-count {
+    background: #667eea;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.events-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.no-events {
+    text-align: center;
+    padding: 40px 20px;
+    color: #718096;
+    background: #f7fafc;
+    border-radius: 12px;
+    border: 2px dashed #cbd5e0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.no-events-icon {
+    font-size: 3rem;
+    margin-bottom: 16px;
+}
+
+.no-events p {
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+/* 이벤트 카드 */
+.event-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    min-height: 80px;
+}
+
+.event-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.event-card:active {
+    transform: scale(0.98);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.event-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    gap: 12px;
+}
+
+.event-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #2d3748;
+    margin: 0;
+    flex: 1;
+    line-height: 1.3;
+}
+
+.event-date {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 6px 10px;
+    border-radius: 16px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.event-description {
+    color: #4a5568;
+    line-height: 1.4;
+    margin: 0 0 12px 0;
+    font-size: 14px;
+}
+
+.event-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.delete-btn {
+    background: #e53e3e;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-height: 36px;
+    min-width: 60px;
+}
+
+.delete-btn:active {
+    transform: scale(0.95);
+    background: #c53030;
+}
+
+/* 달력 스타일 */
+.calendar-section {
+    margin-top: 20px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.calendar-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.calendar-nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.calendar-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.calendar-btn:active {
+    transform: scale(0.9);
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.current-month {
+    font-size: 14px;
+    font-weight: 600;
+    min-width: 120px;
+    text-align: center;
+}
+
+.calendar-container {
+    padding: 16px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+}
+
+.calendar-day-header {
+    text-align: center;
+    padding: 8px 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #718096;
+    background: #f7fafc;
+    border-radius: 4px;
+}
+
+.calendar-day {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 4px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    min-height: 40px;
+    background: #f8fafc;
+    border: 1px solid transparent;
+}
+
+.calendar-day:hover {
+    background: #e2e8f0;
+}
+
+.calendar-day.today {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-weight: 600;
+}
+
+.calendar-day.has-event {
+    background: #fef5e7;
+    border-color: #f6ad55;
+    position: relative;
+}
+
+.calendar-day.has-event::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 6px;
+    height: 6px;
+    background: #f6ad55;
+    border-radius: 50%;
+}
+
+.calendar-day.other-month {
+    color: #a0aec0;
+    background: #f7fafc;
+}
+
+.calendar-day-number {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+}
+
+.calendar-day-events {
+    margin-top: 2px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    width: 100%;
+}
+
+.calendar-event-dot {
+    width: 4px;
+    height: 4px;
+    background: #667eea;
+    border-radius: 50%;
+    margin: 0 auto;
+}
+
+.calendar-event-tooltip {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #2d3748;
+    color: white;
+    padding: 6px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    white-space: nowrap;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    margin-bottom: 4px;
+}
+
+.calendar-event-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 4px solid transparent;
+    border-top-color: #2d3748;
+}
+
+.calendar-day:hover .calendar-event-tooltip {
+    opacity: 1;
+}
+
+/* 특별한 날 스타일 */
+.calendar-day.has-special-day {
+    position: relative;
+    overflow: visible;
+}
+
+.calendar-day.special-holiday {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 100%);
+    color: white;
+    font-weight: 600;
+    border: 2px solid #ff5252;
+}
+
+.calendar-day.special-holiday .calendar-day-number {
+    color: white;
+    font-weight: 700;
+}
+
+.calendar-day.special-special {
+    background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+    color: white;
+    font-weight: 600;
+    border: 2px solid #26a69a;
+}
+
+.calendar-day.special-special .calendar-day-number {
+    color: white;
+    font-weight: 700;
+}
+
+.calendar-special-day {
+    font-size: 8px;
+    font-weight: 600;
+    text-align: center;
+    margin-top: 2px;
+    line-height: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    padding: 1px 2px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+}
+
+.calendar-day.special-holiday .calendar-special-day {
+    background: rgba(255, 255, 255, 0.3);
+    color: white;
+}
+
+.calendar-day.special-special .calendar-special-day {
+    background: rgba(255, 255, 255, 0.3);
+    color: white;
+}
+
+/* 특별한 날과 이벤트가 함께 있을 때 */
+.calendar-day.has-special-day.has-event {
+    position: relative;
+}
+
+.calendar-day.has-special-day.has-event::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 6px;
+    height: 6px;
+    background: #ffd700;
+    border-radius: 50%;
+    border: 1px solid white;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.1);
+}
+
+/* D-Day 스타일 */
+.dday-form-section {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px solid #e2e8f0;
+}
+
+.dday-form-section h3 {
+    color: #4a5568;
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+    border-bottom: 2px solid #667eea;
+    padding-bottom: 8px;
+}
+
+.dday-section {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.dday-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #667eea;
+}
+
+.dday-header h2 {
+    color: #4a5568;
+    font-size: 1.3rem;
+    margin: 0;
+}
+
+.dday-count {
+    background: #667eea;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.dday-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.no-ddays {
+    text-align: center;
+    padding: 40px 20px;
+    color: #718096;
+    background: #f7fafc;
+    border-radius: 12px;
+    border: 2px dashed #cbd5e0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.no-ddays-icon {
+    font-size: 3rem;
+    margin-bottom: 16px;
+}
+
+.no-ddays p {
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.dday-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px;
+    transition: all 0.3s ease;
+    position: relative;
+    min-height: 80px;
+}
+
+.dday-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 2px 0 0 2px;
+}
+
+.dday-card:active {
+    transform: scale(0.98);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.dday-card.dday-urgent {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 100%);
+    color: white;
+    border-color: #ff5252;
+}
+
+.dday-card.dday-urgent::before {
+    background: #ffd700;
+}
+
+.dday-card.dday-close {
+    background: linear-gradient(135deg, #ffa726 0%, #ffb74d 100%);
+    color: white;
+    border-color: #ff9800;
+}
+
+.dday-card.dday-close::before {
+    background: #ffd700;
+}
+
+.dday-card.dday-past {
+    background: linear-gradient(135deg, #90a4ae 0%, #b0bec5 100%);
+    color: white;
+    border-color: #78909c;
+}
+
+.dday-card.dday-past::before {
+    background: #cfd8dc;
+}
+
+.dday-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    gap: 12px;
+}
+
+.dday-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
+    flex: 1;
+    line-height: 1.3;
+}
+
+.dday-count {
+    background: rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 16px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.dday-details {
+    margin-bottom: 12px;
+}
+
+.dday-date {
+    color: inherit;
+    margin: 0 0 8px 0;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.dday-description {
+    color: inherit;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.4;
+    opacity: 0.8;
+}
+
+.dday-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.delete-dday-btn {
+    background: #e53e3e;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-height: 36px;
+    min-width: 60px;
+}
+
+.delete-dday-btn:active {
+    transform: scale(0.95);
+    background: #c53030;
+}
+
+/* 공유 버튼 스타일 */
+.share-btn {
+    background: #667eea;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-height: 36px;
+    min-width: 80px;
+}
+
+.share-btn:active {
+    transform: scale(0.95);
+    background: #5a67d8;
+}
+
+.social-share-btn {
+    background: #48bb78;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-height: 36px;
+    min-width: 80px;
+}
+
+.social-share-btn:active {
+    transform: scale(0.95);
+    background: #38a169;
+}
+
+/* 소셜 공유 모달 */
+.social-share-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.social-share-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+}
+
+.social-share-content h3 {
+    margin: 0 0 15px 0;
+    color: #4a5568;
+    font-size: 1.3rem;
+}
+
+.social-share-content p {
+    margin: 0 0 20px 0;
+    color: #718096;
+    font-size: 1rem;
+}
+
+.social-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.social-btn {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.social-btn:hover {
+    background: #e2e8f0;
+    border-color: #cbd5e0;
+}
+
+.social-btn.twitter:hover {
+    background: #1da1f2;
+    color: white;
+    border-color: #1da1f2;
+}
+
+.social-btn.facebook:hover {
+    background: #1877f2;
+    color: white;
+    border-color: #1877f2;
+}
+
+.social-btn.kakao:hover {
+    background: #fee500;
+    color: #3c1e1e;
+    border-color: #fee500;
+}
+
+.social-btn.link:hover {
+    background: #667eea;
+    color: white;
+    border-color: #667eea;
+}
+
+.close-modal {
+    background: #e53e3e;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.close-modal:hover {
+    background: #c53030;
+}
+
+/* 이벤트 상세 페이지 스타일 */
+.event-detail-section {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.loading {
+    text-align: center;
+    padding: 40px 20px;
+    color: #718096;
+}
+
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #e2e8f0;
+    border-top: 4px solid #667eea;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.event-not-found {
+    text-align: center;
+    padding: 40px 20px;
+    color: #718096;
+}
+
+.not-found-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.event-not-found h2 {
+    color: #4a5568;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+.event-not-found p {
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.event-detail-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.event-detail-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.event-detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    gap: 15px;
+}
+
+.event-detail-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2d3748;
+    margin: 0;
+    flex: 1;
+    line-height: 1.3;
+}
+
+.event-detail-date {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.event-detail-content {
+    margin-bottom: 25px;
+}
+
+.event-detail-description h3 {
+    color: #4a5568;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.event-detail-description p {
+    color: #718096;
+    line-height: 1.6;
+    margin: 0;
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+.event-detail-meta {
+    margin-top: 20px;
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+.meta-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.meta-item:last-child {
+    margin-bottom: 0;
+}
+
+.meta-label {
+    color: #718096;
+    font-weight: 500;
+}
+
+.meta-value {
+    color: #4a5568;
+    font-weight: 600;
+}
+
+.event-detail-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.share-event-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-height: 44px;
+}
+
+.share-event-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.home-btn {
+    background: #48bb78;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-height: 44px;
+}
+
+.home-btn:hover {
+    background: #38a169;
+    transform: translateY(-2px);
+}
+
+/* 모바일 최적화 */
+@media (max-width: 768px) {
+    .event-detail-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .event-detail-date {
+        align-self: flex-start;
+    }
+    
+    .social-buttons {
+        grid-template-columns: 1fr;
+    }
+    
+    .event-detail-actions {
+        flex-direction: column;
+    }
+    
+    .share-event-btn,
+    .home-btn {
+        width: 100%;
+    }
+}
+
+/* 모바일 달력 최적화 */
+@media (max-width: 768px) {
+    .calendar-container {
+        padding: 12px;
+    }
+    
+    .calendar-day {
+        min-height: 36px;
+        padding: 2px;
+    }
+    
+    .calendar-day-number {
+        font-size: 11px;
+    }
+    
+    .calendar-event-dot {
+        width: 3px;
+        height: 3px;
+    }
+    
+    .calendar-header {
+        padding: 12px 16px;
+    }
+    
+    .calendar-header h3 {
+        font-size: 1rem;
+    }
+    
+    .calendar-btn {
+        width: 28px;
+        height: 28px;
+        font-size: 14px;
+    }
+    
+    .current-month {
+        font-size: 13px;
+        min-width: 100px;
+    }
+    
+    .calendar-day-header {
+        padding: 6px 2px;
+        font-size: 11px;
+    }
+    
+    .calendar-event-tooltip {
+        font-size: 9px;
+        padding: 4px 6px;
+        max-width: 120px;
+        white-space: normal;
+        text-align: center;
+    }
+    
+    .calendar-special-day {
+        font-size: 7px;
+        padding: 1px;
+    }
+    
+    .calendar-day.special-holiday,
+    .calendar-day.special-special {
+        border-width: 1px;
+    }
+    
+    .dday-card {
+        padding: 12px;
+    }
+    
+    .dday-title {
+        font-size: 1rem;
+    }
+    
+    .dday-count {
+        font-size: 0.8rem;
+        padding: 4px 8px;
+    }
+}
+
+/* 데스크톱 스타일 */
+@media (min-width: 769px) {
+    .container {
+        max-width: 1200px;
+        padding: 20px;
+    }
+    
+    .mobile-nav {
+        display: none;
+    }
+    
+    main {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 30px;
+        align-items: start;
+        padding: 0;
+    }
+    
+    .mobile-section {
+        display: block !important;
+        position: static;
+    }
+    
+    .event-form {
+        position: sticky;
+        top: 20px;
+    }
+    
+    header h1 {
+        font-size: 2.5rem;
+    }
+    
+    header p {
+        font-size: 1.1rem;
+    }
+    
+    .event-form,
+    .event-list {
+        padding: 30px;
+    }
+    
+    .event-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        border-color: #667eea;
+    }
+    
+    .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    .delete-btn:hover {
+        background: #c53030;
+    }
+    
+    .calendar-day:hover {
+        background: #e2e8f0;
+        transform: scale(1.05);
+    }
+    
+    .calendar-day.has-event:hover {
+        background: #fed7aa;
+        border-color: #f6ad55;
+    }
+    
+    .calendar-day.special-holiday:hover {
+        background: linear-gradient(135deg, #ff5252 0%, #ff7979 100%);
+        transform: scale(1.05);
+    }
+    
+    .calendar-day.special-special:hover {
+        background: linear-gradient(135deg, #26a69a 0%, #4ecdc4 100%);
+        transform: scale(1.05);
+    }
+}
+
+/* 애니메이션 */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.event-card {
+    animation: fadeInUp 0.5s ease;
+}
+
+/* 스크롤바 스타일 */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+}

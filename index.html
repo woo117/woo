@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>YSM 캘린더</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📅 YSM 캘린더</h1>
+            <p>이벤트를 등록하고 관리하세요</p>
+        </header>
+
+        <!-- 모바일 네비게이션 -->
+        <nav class="mobile-nav">
+            <button class="nav-btn active" data-tab="form">📝 등록</button>
+            <button class="nav-btn" data-tab="list">📋 목록</button>
+            <button class="nav-btn" data-tab="dday">⏰ D-Day</button>
+        </nav>
+
+        <main>
+            <!-- 이벤트 등록 폼 -->
+            <section class="event-form mobile-section active" id="formSection">
+                <h2>새 이벤트 등록</h2>
+                <form id="eventForm">
+                    <div class="form-group">
+                        <label for="eventName">이벤트명</label>
+                        <input type="text" id="eventName" name="eventName" required placeholder="이벤트명을 입력하세요">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="eventDate">날짜</label>
+                        <input type="date" id="eventDate" name="eventDate" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="eventDescription">설명</label>
+                        <textarea id="eventDescription" name="eventDescription" rows="4" placeholder="이벤트에 대한 간단한 설명을 입력하세요"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">✅ 이벤트 등록</button>
+                </form>
+                
+                <!-- D-Day 등록 폼 -->
+                <div class="dday-form-section">
+                    <h3>⏰ D-Day 등록</h3>
+                    <form id="dDayForm">
+                        <div class="form-group">
+                            <label for="dDayTitle">D-Day 제목</label>
+                            <input type="text" id="dDayTitle" name="dDayTitle" required placeholder="D-Day 제목을 입력하세요">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="dDayTargetDate">목표 날짜</label>
+                            <input type="date" id="dDayTargetDate" name="dDayTargetDate" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="dDayDescription">설명 (선택사항)</label>
+                            <textarea id="dDayDescription" name="dDayDescription" rows="2" placeholder="D-Day에 대한 설명을 입력하세요"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">⏰ D-Day 등록</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- 이벤트 목록 -->
+            <section class="event-list mobile-section" id="listSection">
+                <div class="list-header">
+                    <h2>등록된 이벤트</h2>
+                    <span class="event-count" id="eventCount">0개</span>
+                </div>
+                <div id="eventsContainer" class="events-container">
+                    <div class="no-events" id="noEvents">
+                        <div class="no-events-icon">📅</div>
+                        <p>등록된 이벤트가 없습니다.</p>
+                        <p>새 이벤트를 등록해보세요!</p>
+                    </div>
+                </div>
+                
+                <!-- 달력 섹션 -->
+                <div class="calendar-section">
+                    <div class="calendar-header">
+                        <h3>📅 달력 보기</h3>
+                        <div class="calendar-nav">
+                            <button class="calendar-btn" id="prevMonth">‹</button>
+                            <span class="current-month" id="currentMonth"></span>
+                            <button class="calendar-btn" id="nextMonth">›</button>
+                        </div>
+                    </div>
+                    <div class="calendar-container">
+                        <div class="calendar-grid" id="calendarGrid">
+                            <!-- 달력이 여기에 동적으로 생성됩니다 -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- D-Day 섹션 -->
+            <section class="dday-section mobile-section" id="ddaySection">
+                <div class="dday-header">
+                    <h2>⏰ D-Day 목록</h2>
+                    <span class="dday-count" id="dDayCount">0개</span>
+                </div>
+                <div id="dDayContainer" class="dday-container">
+                    <!-- D-Day 목록이 여기에 동적으로 생성됩니다 -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
